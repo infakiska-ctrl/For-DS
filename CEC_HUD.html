@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="title">CEC HUD</title>
+<link rel="stylesheet" href="Hud.css">
+<link rel="stylesheet" href="lib/jquery-ui.min.css">
+<script src="lib/jquery.min.js"></script>
+<script src="lib/jquery-ui.min.js"></script>
+<script src="lib/jquery.ui.touch-punch.min.js"></script>
+<script src="lib/jquery.ui.rotatable.min.js"></script>
+</head>
+<body>
+
+<div id="avatarFrame" class="avatar-frame draggable-bar hud-fixed" style="left: 1vw; top: 5vh;">
+  <div class="avatar-portrait">
+    <img id="avatarImg" src="img/normal.gif" alt="avatar">
+  </div>
+</div>
+
+<div class="core-text hud-fixed hud-label" id="hpLabel" style="left: 8vw; top: 5vh;">HP</div>
+<div class="draggable-bar hud-fixed" id="hpHud" style="left: 11vw; top: 5vh;">
+  <div class="bar-container" id="hpBarContainer" style="width: 418px; height: 19px;">
+    <div class="hp-wrapper" id="hpBar"></div>
+  </div>
+</div>
+<div class="core-text hud-fixed value-display" id="hptext" style="left: 30vw; top: 5vh;">
+  <span class="cur" id="hpCur">0</span><span class="sep">/</span><span class="total" id="hpMax">0</span>
+</div>
+
+<div class="core-text hud-fixed hud-label" id="mpLabel" style="left: 8vw; top: 9vh;">MP</div>
+<div class="draggable-bar hud-fixed" id="mpHud" style="left: 11vw; top: 9vh;">
+  <div class="bar-container" id="mpBarContainer" style="width: 320px; height: 12px;">
+    <div class="mp-wrapper" id="mpBar"></div>
+  </div>
+</div>
+<div class="core-text hud-fixed value-display" id="mptext" style="left: 30vw; top: 9vh;">
+  <span class="cur" id="mpCur">0</span><span class="sep">/</span><span class="total" id="mpMax">0</span>
+</div>
+
+<div class="core-text hud-fixed hud-label" id="attrLabel" style="left: 8vw; top: 13vh;">FE</div>
+<div class="draggable-bar hud-fixed" id="attrHud" style="left: 11vw; top: 13vh;">
+  <div class="bar-container" id="attrBarContainer" style="width: 156px; height: 12px;">
+     <div class="units-wrapper" id="attrBar"></div>
+  </div>
+</div>
+<div class="core-text hud-fixed value-display" id="skilltext" style="left: 30vw; top: 13vh;">
+  <span class="cur" id="attrCur">0</span><span class="sep">/</span><span class="total" id="attrMax">0</span>
+</div>
+
+<div class="core-text hud-fixed hud-label" id="rageLabel" style="left: 8vw; top: 17vh;">RG</div>
+<div class="draggable-bar hud-fixed" id="rageHud" style="left: 11vw; top: 17vh;">
+  <div class="bar-container" id="rageBarContainer" style="width: 236px; height: 12px;">
+     <div class="units-wrapper" id="rageBar"></div>
+  </div>
+</div>
+<div class="core-text hud-fixed value-display" id="ragetext" style="left: 30vw; top: 17vh;">
+  <span class="cur" id="rageCur">0</span><span class="sep">/</span><span class="total" id="rageMax">0</span>
+</div>
+
+<div id="spRingLayer" class="sp-ring-layer hud-fixed" style="display: none; left: 27vw; top: 1vh; cursor: move;">
+  <svg viewBox="0 0 100 100" class="sp-svg">
+    <circle class="sp-bg-circle" cx="50" cy="50" r="45" fill="none" />
+    <circle class="sp-bar-circle" id="spRingBar" cx="50" cy="50" r="45" fill="none" />
+  </svg>
+</div>
+
+<div id="comboHud" class="hud-fixed combo-wrapper" style="display: none; left: 80vw; top: 75vh;">
+  <span id="comboNum" class="combo-num">0</span>
+  <span class="label combo-num"> COMBO</span>
+</div>
+
+<div id="hudControls" class="hud-controls">
+  <button id="btnApplyHud" class="hud-btn hud-btn-apply" type="button">Apply</button>
+  <button id="btnResetHud" class="hud-btn hud-btn-reset" type="button">Reset</button>
+</div>
+
+<div style="display: none;">
+  <div class="core-text" id="sptext"><span id="spCur">0</span>/<span id="spMax">0</span></div>
+</div>
+
+<script src="util/base.js"></script>
+<script src="CEC_HUD.js"></script>
+</body>
+</html>
